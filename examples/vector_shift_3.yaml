@@ -1,0 +1,129 @@
+program:
+  - op: load
+    arg: 100
+  - op: write
+    arg: 10
+  - op: load
+    arg: 200
+  - op: write
+    arg: 11
+  - op: load
+    arg: 300
+  - op: write
+    arg: 12
+  - op: load
+    arg: 400
+  - op: write
+    arg: 13
+  - op: load
+    arg: 500
+  - op: write
+    arg: 14
+  - op: load
+    arg: 600
+  - op: write
+    arg: 15
+  - op: load
+    arg: 700
+  - op: write
+    arg: 16
+  - op: load
+    arg: 800
+  - op: write
+    arg: 17
+  - op: load
+    arg: 2
+  - op: write
+    arg: 20
+  - op: load
+    arg: 2
+  - op: write
+    arg: 21
+  - op: load
+    arg: 2
+  - op: write
+    arg: 22
+  - op: load
+    arg: 2
+  - op: write
+    arg: 23
+  - op: load
+    arg: 2
+  - op: write
+    arg: 24
+  - op: load
+    arg: 2
+  - op: write
+    arg: 25
+  - op: load
+    arg: 2
+  - op: write
+    arg: 26
+  - op: load
+    arg: 2
+  - op: write
+    arg: 27
+  - op: load
+    arg: 10
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 20
+  - op: write
+    arg: 20
+  - op: load
+    arg: 11
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 21
+  - op: write
+    arg: 21
+  - op: load
+    arg: 12
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 22
+  - op: write
+    arg: 22
+  - op: load
+    arg: 13
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 23
+  - op: write
+    arg: 23
+  - op: load
+    arg: 14
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 24
+  - op: write
+    arg: 24
+  - op: load
+    arg: 15
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 25
+  - op: write
+    arg: 25
+  - op: load
+    arg: 16
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 26
+  - op: write
+    arg: 26
+  - op: load
+    arg: 17
+  - op: read
+    arg: 0
+  - op: shr
+    arg: 27
+  - op: write
+    arg: 27
