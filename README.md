@@ -54,23 +54,39 @@ program:
 
 Порядок байтов в файле — **Little-Endian** (младший байт первым).
 
-## 6. Обновлённый `run.bat` / `run.sh` / `Makefile`
+## Обновлённый `run.bat` / `run.sh` / `Makefile`
 
 **`run.bat`:**
 
-```bat
+````bat
 @echo off
 python -m pip install -r requirements.txt
 python src\asm.py examples\uvm-input.yaml out.bin --test
+
+## Интерпретатор (Этап 3)
+
+```bash
+python src/interp.py out.bin dump.xml -r 0:32
+<?xml version='1.0' encoding='utf-8'?>
+<memory reg="42" pc="6" size="256">
+  <cell address="0" value="0"/>
+  ...
+  <cell address="7" value="42"/>
+  ...
+</memory>
 
 Тестовые команды:
 Этап 1
 python src\asm.py examples\uvm-input.yaml out.yaml --test
 Этап 2
 python src/asm.py examples/uvm-input.yaml out.bin --test
+Этап 3
+# 1. Собрать бинарник тестовой программы
+python src/asm.py examples/copy_array.yaml copy_array.bin
 
-```
+# 2. Запустить интерпретатор
+python src/interp.py copy_array.bin dump.xml -r 0:32
 
-```
-
-```
+# 3. Посмотреть дамп
+type dump.xml
+````

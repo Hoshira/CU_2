@@ -1,0 +1,41 @@
+program:
+  # --- Инициализация исходного массива (как будто он уже был) ---
+  - op: load
+    arg: 111
+  - op: write
+    arg: 10
+
+  - op: load
+    arg: 222
+  - op: write
+    arg: 11
+
+  - op: load
+    arg: 333
+  - op: write
+    arg: 12
+
+  # --- Копирование: src[i] -> dst[i] ---
+  # i = 0: mem[10] -> mem[20]
+  - op: load
+    arg: 10
+  - op: read
+    arg: 0
+  - op: write
+    arg: 20
+
+  # i = 1: mem[11] -> mem[21]
+  - op: load
+    arg: 11
+  - op: read
+    arg: 0
+  - op: write
+    arg: 21
+
+  # i = 2: mem[12] -> mem[22]
+  - op: load
+    arg: 12
+  - op: read
+    arg: 0
+  - op: write
+    arg: 22

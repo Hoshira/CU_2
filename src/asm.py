@@ -1,4 +1,4 @@
-"""Ассемблер УВМ — Этап 1.
+"""Ассемблер УВМ
 
 Разбор текстового представления (YAML) и трансляция
 в промежуточное представление.
@@ -8,16 +8,16 @@ import argparse
 import sys
 import yaml
 
-# Коды операций (Вариант 27)
-OP_LOAD = 175   # 0xAF
-OP_READ = 74    # 0x4A
-OP_WRITE = 239  # 0xEF
-OP_SHR = 55     # 0x37
+"""Коды операций"""
+OP_LOAD = 175   
+OP_READ = 74    
+OP_WRITE = 239  
+OP_SHR = 55      
 
 MASK_8 = (1 << 8) - 1
 MASK_14 = (1 << 14) - 1
 
-# Размер машинной команды в байтах
+"""Размер машинной команды в байтах"""
 CMD_SIZE = 3
 
 def parse_instruction(cmd: dict) -> dict:
@@ -163,7 +163,7 @@ def run_tests() -> bool:
 def main() -> None:
     """Точка входа CLI."""
     parser = argparse.ArgumentParser(
-        description="Ассемблер УВМ — Этап 1"
+        description="Ассемблер УВМ"
     )
     parser.add_argument(
         "input", help="Путь к исходному YAML-файлу"
@@ -197,18 +197,18 @@ def main() -> None:
         print(f"Ошибка трансляции: {e}", file=sys.stderr)
         sys.exit(1)
 
-    #IR -> машинный код
+    """IR -> машинный код"""
     binary = build_binary(ir)
 
-    #запись в бинарный файл
+    """запись в бинарный файл"""
     with open(args.output, "wb") as f:
         f.write(binary)
 
-    # Требование п.3: размер файла в байтах
+    """размер файла в байтах"""
     print(f"Размер двоичного файла: {len(binary)} байт")
 
     if args.test:
-        # Требование п.4: байтовый дамп на экран
+        """байтовый дамп на экран"""
         print_intermediate(ir)
         print_bytes(binary)
         if not run_tests():
