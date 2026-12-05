@@ -1,0 +1,9 @@
+program:
+  - op: load
+    arg: 1005
+  - op: read
+    arg: 133
+  - op: write
+    arg: 345
+  - op: shr
+    arg: 898

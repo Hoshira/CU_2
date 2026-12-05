@@ -1,0 +1,18 @@
+# Автоопределение текстовых файлов
+* text=auto
+
+# Shell-скрипты всегда с LF (иначе не запустятся на Linux)
+*.sh text eol=lf
+run.sh text eol=lf
+
+# Windows-скрипты всегда с CRLF
+*.bat text eol=crlf
+
+# Python — LF
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+
+# Бинарные файлы — без преобразований
+*.bin binary
