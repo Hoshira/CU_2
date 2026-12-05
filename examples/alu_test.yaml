@@ -1,0 +1,13 @@
+program:
+  - op: load
+    arg: 256
+  - op: load
+    arg: 4
+  - op: write
+    arg: 10
+  - op: load
+    arg: 256
+  - op: shr
+    arg: 10
+  - op: write
+    arg: 20

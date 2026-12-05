@@ -75,6 +75,14 @@ python src/interp.py out.bin dump.xml -r 0:32
   ...
 </memory>
 
+## Арифметико-логическое устройство (АЛУ) — Этап 4
+
+Интерпретатор поддерживает команду побитового сдвига вправо:
+*   **`shr`** (код `55`): `Регистр = Регистр >> Память[Адрес]`.
+
+### Пример использования
+Файл `examples/alu_test.yaml` демонстрирует вычисление `256 >> 4 = 16` с сохранением результата в память по адресу `20`.
+
 Тестовые команды:
 Этап 1
 python src\asm.py examples\uvm-input.yaml out.yaml --test
@@ -83,10 +91,12 @@ python src/asm.py examples/uvm-input.yaml out.bin --test
 Этап 3
 # 1. Собрать бинарник тестовой программы
 python src/asm.py examples/copy_array.yaml copy_array.bin
-
 # 2. Запустить интерпретатор
 python src/interp.py copy_array.bin dump.xml -r 0:32
-
 # 3. Посмотреть дамп
 type dump.xml
+Этап 4
+python src/asm.py examples/alu_test.yaml alu_test.bin
+python src/interp.py alu_test.bin alu_dump.xml -r 0:32
+python -m pytest tests/ -v
 ````

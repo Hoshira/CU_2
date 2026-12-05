@@ -95,3 +95,28 @@ def test_dump_xml(tmp_path):
     assert "<memory" in text
     assert 'address="7"' in text
     assert 'value="42"' in text
+
+
+def test_shr_alu():
+    """Тест АЛУ: побитовый сдвиг вправо с сохранением в память"""
+    vm = run([
+        {"op": "load", "arg": 4},
+        {"op": "write", "arg": 10},
+        {"op": "load", "arg": 256},
+        {"op": "shr", "arg": 10},
+        {"op": "write", "arg": 20},
+    ])
+    
+    """Проверяем, что в регистре 16 и в памяти тоже 16"""
+    assert vm.reg == 16
+    assert vm.mem[20] == 16
+
+def test_shr_zero():
+    """Тест АЛУ: сдвиг на 0 не меняет число"""
+    vm = run([
+        {"op": "load", "arg": 0},
+        {"op": "write", "arg": 10},
+        {"op": "load", "arg": 1234},
+        {"op": "shr", "arg": 10},
+    ])
+    assert vm.reg == 1234
