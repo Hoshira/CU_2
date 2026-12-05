@@ -17,6 +17,8 @@ OP_SHR = 55     # 0x37
 MASK_8 = (1 << 8) - 1
 MASK_14 = (1 << 14) - 1
 
+# Размер машинной команды в байтах
+CMD_SIZE = 3
 
 def parse_instruction(cmd: dict) -> dict:
     """Преобразует одну команду YAML в промежуточное представление."""
@@ -73,8 +75,21 @@ def build_intermediate(raw_program: list) -> list:
     return [parse_instruction(cmd) for cmd in raw_program]
 
 
+def encode_instruction(ir: dict) -> bytes:
+    """Кодирует одну команду промежуточного представления в 3 байта."""
+    value = 0
+    for f in ir["fields"]:
+        value |= (f["value"] & f["mask"]) << f["shift"]
+    return value.to_bytes(CMD_SIZE, "little")
+
+
+def build_binary(intermediate: list) -> bytes:
+    """Транслирует промежуточное представление в машинный код."""
+    return b"".join(encode_instruction(ir) for ir in intermediate)
+
+
 def print_intermediate(ir: list) -> None:
-    """Выводит промежуточное представление в читаемом виде."""
+    """Выводит промежуточное представление в читаемом виде"""
     print("=" * 60)
     print("ПРОМЕЖУТОЧНОЕ ПРЕДСТАВЛЕНИЕ ПРОГРАММЫ")
     print("=" * 60)
@@ -92,13 +107,27 @@ def print_intermediate(ir: list) -> None:
         print("-" * 60)
 
 
+def print_bytes(binary: bytes) -> None:
+    """Печатает машинный код в байтовом формате"""
+    print("=" * 60)
+    print("МАШИННЫЙ КОД (hex)")
+    print("=" * 60)
+    parts = [f"0x{b:02X}" for b in binary]
+    print(", ".join(parts))
+    print("=" * 60)
+
+
 def run_tests() -> bool:
     """Тесты из спецификации"""
     test_cases = [
-        ("load", 1005, {"A": 0xAF, "B": 0x03ED}),
-        ("read", 133, {"A": 0x4A, "B": 0x85}),
-        ("write", 345, {"A": 0xEF, "B": 0x159}),
-        ("shr", 898, {"A": 0x37, "B": 0x382}),
+        ("load", 1005, {"A": 0xAF, "B": 0x03ED},
+         bytes([0xAF, 0xED, 0x03])),
+        ("read", 133, {"A": 0x4A, "B": 0x85},
+         bytes([0x4A, 0x85, 0x00])),
+        ("write", 345, {"A": 0xEF, "B": 0x159},
+         bytes([0xEF, 0x59, 0x01])),
+        ("shr", 898, {"A": 0x37, "B": 0x382},
+         bytes([0x37, 0x82, 0x03])),
     ]
 
     print("=" * 60)
@@ -106,13 +135,22 @@ def run_tests() -> bool:
     print("=" * 60)
 
     all_ok = True
-    for op, arg, expected in test_cases:
+    for op, arg, expected_fields, expected_bytes in test_cases:
         ir = parse_instruction({"op": op, "arg": arg})
-        actual = {f["name"]: f["value"] for f in ir["fields"]}
-        ok = actual == expected
-        status = "OK" if ok else "FAIL"
-        print(f"[{status}] {op} {arg}: "
-              f"ожидалось {expected}, получено {actual}")
+        actual_fields = {f["name"]: f["value"] for f in ir["fields"]}
+        actual_bytes = encode_instruction(ir)
+
+        fields_ok = actual_fields == expected_fields
+        bytes_ok = actual_bytes == expected_bytes
+        ok = fields_ok and bytes_ok
+
+        print(f"[{'OK' if ok else 'FAIL'}] {op} {arg}")
+        print(f"  поля:     ожидалось {expected_fields}")
+        print(f"            получено  {actual_fields}")
+        print(f"  байты:    ожидалось "
+              f"{[hex(b) for b in expected_bytes]}")
+        print(f"            получено  "
+              f"{[hex(b) for b in actual_bytes]}")
         all_ok &= ok
 
     print("=" * 60)
@@ -159,14 +197,22 @@ def main() -> None:
         print(f"Ошибка трансляции: {e}", file=sys.stderr)
         sys.exit(1)
 
+    #IR -> машинный код
+    binary = build_binary(ir)
+
+    #запись в бинарный файл
+    with open(args.output, "wb") as f:
+        f.write(binary)
+
+    # Требование п.3: размер файла в байтах
+    print(f"Размер двоичного файла: {len(binary)} байт")
+
     if args.test:
+        # Требование п.4: байтовый дамп на экран
         print_intermediate(ir)
+        print_bytes(binary)
         if not run_tests():
             sys.exit(1)
-    else:
-        with open(args.output, "w", encoding="utf-8") as f:
-            yaml.dump(ir, f, allow_unicode=True, sort_keys=False)
-        print(f"Сохранено в '{args.output}'.")
 
 
 if __name__ == "__main__":

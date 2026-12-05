@@ -43,6 +43,34 @@ program:
     arg: 898
 ```
 
+## Машинный код (Этап 2)
+
+Каждая команда кодируется в **3 байта** (Little-Endian):
+
+| Поле        | Биты | Описание                     |
+| ----------- | ---- | ---------------------------- |
+| A (op_code) | 0–7  | Код операции                 |
+| B (arg)     | 8–21 | Константа / адрес / смещение |
+
+Порядок байтов в файле — **Little-Endian** (младший байт первым).
+
+## 6. Обновлённый `run.bat` / `run.sh` / `Makefile`
+
+**`run.bat`:**
+
+```bat
+@echo off
+python -m pip install -r requirements.txt
+python src\asm.py examples\uvm-input.yaml out.bin --test
+
 Тестовые команды:
 Этап 1
 python src\asm.py examples\uvm-input.yaml out.yaml --test
+Этап 2
+python src/asm.py examples/uvm-input.yaml out.bin --test
+
+```
+
+```
+
+```
