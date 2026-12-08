@@ -48,6 +48,8 @@ T_S_Z_1 = 0
 T_S_Z_2 = 10
 T_S_Z_3 = 1234
 
+T_L_C = 1234
+
 def run(program: list) -> UVM:
     vm = UVM()
     vm.load_program(build_binary(build_intermediate(program)))
@@ -56,8 +58,8 @@ def run(program: list) -> UVM:
 
 
 def test_load_const():
-    vm = run([{"op": "load", "arg": 1234}])
-    assert vm.reg == 1234
+    vm = run([{"op": "load", "arg": T_L_C}])
+    assert vm.reg == T_L_C
 
 
 def test_write_then_read():
