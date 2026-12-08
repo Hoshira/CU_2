@@ -8,7 +8,6 @@ import argparse
 import sys
 import yaml
 
-"""Коды операций"""
 OP_LOAD = 175   
 OP_READ = 74    
 OP_WRITE = 239  
@@ -17,7 +16,6 @@ OP_SHR = 55
 MASK_8 = (1 << 8) - 1
 MASK_14 = (1 << 14) - 1
 
-"""Размер машинной команды в байтах"""
 CMD_SIZE = 3
 
 def parse_instruction(cmd: dict) -> dict:
@@ -35,34 +33,26 @@ def parse_instruction(cmd: dict) -> dict:
     if op == "load":
         instruction["op_code"] = OP_LOAD
         instruction["fields"] = [
-            {"name": "A", "value": OP_LOAD, "shift": 0,
-             "mask": MASK_8},
-            {"name": "B", "value": arg & MASK_14, "shift": 8,
-             "mask": MASK_14},
+            {"name": "A", "value": OP_LOAD, "shift": 0, "mask": MASK_8},
+            {"name": "B", "value": arg & MASK_14, "shift": 8, "mask": MASK_14},
         ]
     elif op == "read":
         instruction["op_code"] = OP_READ
         instruction["fields"] = [
-            {"name": "A", "value": OP_READ, "shift": 0,
-             "mask": MASK_8},
-            {"name": "B", "value": arg & MASK_8, "shift": 8,
-             "mask": MASK_8},
+            {"name": "A", "value": OP_READ, "shift": 0, "mask": MASK_8},
+            {"name": "B", "value": arg & MASK_8, "shift": 8, "mask": MASK_8},
         ]
     elif op == "write":
         instruction["op_code"] = OP_WRITE
         instruction["fields"] = [
-            {"name": "A", "value": OP_WRITE, "shift": 0,
-             "mask": MASK_8},
-            {"name": "B", "value": arg & MASK_14, "shift": 8,
-             "mask": MASK_14},
+            {"name": "A", "value": OP_WRITE, "shift": 0, "mask": MASK_8},
+            {"name": "B", "value": arg & MASK_14, "shift": 8, "mask": MASK_14},
         ]
     elif op == "shr":
         instruction["op_code"] = OP_SHR
         instruction["fields"] = [
-            {"name": "A", "value": OP_SHR, "shift": 0,
-             "mask": MASK_8},
-            {"name": "B", "value": arg & MASK_14, "shift": 8,
-             "mask": MASK_14},
+            {"name": "A", "value": OP_SHR, "shift": 0, "mask": MASK_8},
+            {"name": "B", "value": arg & MASK_14, "shift": 8, "mask": MASK_14},
         ]
     else:
         raise ValueError(f"Неизвестная операция: {op}")
@@ -197,18 +187,14 @@ def main() -> None:
         print(f"Ошибка трансляции: {e}", file=sys.stderr)
         sys.exit(1)
 
-    """IR -> машинный код"""
     binary = build_binary(ir)
 
-    """запись в бинарный файл"""
     with open(args.output, "wb") as f:
         f.write(binary)
 
-    """размер файла в байтах"""
     print(f"Размер двоичного файла: {len(binary)} байт")
 
     if args.test:
-        """байтовый дамп на экран"""
         print_intermediate(ir)
         print_bytes(binary)
         if not run_tests():

@@ -13,7 +13,6 @@ import sys
 from xml.etree import ElementTree as ET
 from typing import Optional
 
-""" Коды операций """
 OP_LOAD = 175   
 OP_READ = 74    
 OP_WRITE = 239  
